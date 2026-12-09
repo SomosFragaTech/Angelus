@@ -1,0 +1,4 @@
+*.antes-*
+*.py
+*.zip
+.assetsignore
