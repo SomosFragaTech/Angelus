@@ -84,3 +84,11 @@ function armarConsulta() {
 producto?.addEventListener('change', armarConsulta);
 detalle?.addEventListener('input', armarConsulta);
 armarConsulta();
+
+// Inicio: el menú se vuelve negro liso al bajar
+(() => {
+  const cab = document.querySelector('.inicio .cabecera');
+  if (!cab) return;
+  const f = () => cab.classList.toggle('solida', scrollY > 40);
+  f(); addEventListener('scroll', f, { passive: true });
+})();
