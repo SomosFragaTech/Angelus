@@ -244,6 +244,7 @@ dialog p{padding:14px 18px;margin:0;color:var(--humo);font-size:15px}
   /* Celular, arriba del video: sombreado suave para que logo y menú no se pierdan */
   .portada-video::after{background:linear-gradient(180deg,rgba(0,0,0,.85),rgba(0,0,0,.55) 22%,transparent 46%)}
   .marca small{font-weight:800;color:#e6c978}
+  .marca span{line-height:.9;gap:2px}
   .portada-acciones{width:100%;justify-content:flex-end}
   .nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;
     background:#000;padding:8px var(--gutter) 20px}
@@ -327,6 +328,13 @@ dialog p{padding:14px 18px;margin:0;color:var(--humo);font-size:15px}
 .contacto-wa{display:grid;justify-items:start;gap:6px}
 .contacto-wa .telefono{margin-top:0}
 .contacto-wa .alado{margin-left:-6px}
+@media (max-width:860px){
+  /* Celular: enlaces y contacto hacia la derecha para equilibrar el texto alineado a la izquierda */
+  .historia .enlace{display:block;text-align:right}
+  .sede span{display:block;text-align:right}
+  .contacto-wa{justify-items:end}
+  .contacto-wa .alado{margin-left:0;margin-right:-6px}
+}
 @media (max-width:860px){.contacto{grid-template-columns:1fr}.pie-arriba{grid-template-columns:1fr 1fr}.pie-arriba .marca{grid-column:1/-1}}
 
 /* Celular: zona táctil de ~44 px sin cambiar cómo se ve (revisión 07/12) */
