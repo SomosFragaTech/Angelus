@@ -1,3 +1,4 @@
+# Archivos que no se publican en el sitio
 *.antes-*
 *.py
 *.zip
