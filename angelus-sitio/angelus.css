@@ -153,8 +153,8 @@ figure{margin:0}
 .sedes{display:block}
 .sede{display:block;text-decoration:none;padding:32px 0 8px}
 .sede + .sede{border-left:1px solid var(--linea);padding-left:clamp(20px,4vw,56px)}
-.sede h3{font-size:clamp(28px,3.4vw,50px);text-transform:uppercase;transition:color .15s}
-.sede:hover h3{color:var(--oro)}
+.sede h3{font-size:clamp(28px,3.4vw,50px);text-transform:uppercase;color:var(--oro);transition:color .15s}
+.sede:hover h3{color:var(--marfil)}
 .sede p{color:var(--humo);margin:12px 0 0}
 .sede span{display:inline-block;margin-top:14px;color:var(--oro);font-weight:600}
 
