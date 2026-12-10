@@ -150,7 +150,6 @@ figure{margin:0}
 
 /* Contacto */
 .contacto-cabeza{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:28px;margin-bottom:clamp(40px,6vw,72px)}
-.telefono{font:700 clamp(22px,2.2vw,30px)/1 var(--display);color:var(--oro);text-decoration:none;display:block;margin-top:14px}
 .sedes{display:block}
 .sede{display:block;text-decoration:none;padding:32px 0 8px}
 .sede + .sede{border-left:1px solid var(--linea);padding-left:clamp(20px,4vw,56px)}
@@ -327,14 +326,12 @@ dialog p{padding:14px 18px;margin:0;color:var(--humo);font-size:15px}
 .contacto-datos{display:grid;gap:36px}
 .contacto .sede{padding:0}
 .contacto-wa{display:grid;justify-items:start;gap:6px}
-.contacto-wa .telefono{margin-top:0}
 .contacto-wa .alado{margin-left:-6px}
 @media (max-width:860px){
   /* Celular: enlaces y contacto hacia la derecha para equilibrar el texto alineado a la izquierda */
   .historia .enlace{display:block;text-align:right}
   .hito .enlace{display:block;width:fit-content}
   .hito .enlace + .enlace{margin-left:0;margin-top:14px}
-  .contacto-wa .telefono{display:none}
   .contacto-wa{justify-items:end}
   .contacto-wa .alado{margin-left:0;margin-right:-6px}
 }
@@ -344,5 +341,6 @@ dialog p{padding:14px 18px;margin:0;color:var(--humo);font-size:15px}
 @media (pointer:coarse){
   .pie-col{gap:0}
   .pie-col a{display:block;padding-block:12px}
-  a.enlace,a.telefono,.pie-abajo a{display:inline-block;padding-block:12px;margin-block:-12px}
+  a.enlace,.pie-abajo a{display:inline-block;padding-block:12px;margin-block:-12px}
 }
+

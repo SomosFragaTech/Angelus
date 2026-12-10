@@ -94,3 +94,4 @@ armarConsulta();
   const f = () => cab.classList.toggle('solida', scrollY > 40);
   f(); addEventListener('scroll', f, { passive: true });
 })();
+
