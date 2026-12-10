@@ -95,3 +95,29 @@ armarConsulta();
   f(); addEventListener('scroll', f, { passive: true });
 })();
 
+// Grupos: se enciende el nombre que está al centro de la pantalla y se muestra su video
+(() => {
+  const items = [...document.querySelectorAll('.grupo')];
+  const panel = document.querySelector('.grupos-video');
+  if (!items.length || !panel) return;
+  const marco = panel.querySelector('.grupos-marco');
+  const nombre = panel.querySelector('.grupos-nombre');
+  let actual = null;
+  function activar(el) {
+    if (el === actual) return;
+    actual = el;
+    items.forEach(i => i.classList.toggle('activo', i === el));
+    const color = el.dataset.color;
+    el.style.setProperty('--c', color);
+    panel.style.setProperty('--c', color);
+    const titulo = el.querySelector('h3').textContent + ' ' + el.querySelector('span').textContent;
+    nombre.textContent = titulo;
+    const id = el.dataset.video;
+    marco.innerHTML = id
+      ? '<iframe src="https://www.youtube-nocookie.com/embed/' + id + '?rel=0" title="Video de ' + titulo + '" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>'
+      : '<span>Video próximamente</span>';
+  }
+  if (!('IntersectionObserver' in window)) { activar(items[0]); return; }
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) activar(e.target); }), { rootMargin: '-45% 0px -45% 0px' });
+  items.forEach(i => io.observe(i));
+})();
