@@ -63,7 +63,7 @@ p{margin:0 0 1em}
 .nav a{text-decoration:none;color:var(--humo);padding:6px 0 11px;transition:color .15s}
 .nav a:hover,.nav a[aria-current]{color:var(--marfil)}
 /* Página actual: doble franja dorada, como las mangas de las camisetas */
-.nav a[aria-current]{background:linear-gradient(var(--oro),var(--oro)) left bottom/100% 1px no-repeat,linear-gradient(var(--oro),var(--oro)) left calc(100% - 3px)/100% 1px no-repeat}
+.nav a[aria-current]{background:linear-gradient(var(--oro),var(--oro)) left bottom/100% 1px no-repeat,linear-gradient(var(--oro),var(--oro)) left calc(100% - 2px)/100% 1px no-repeat}
 /* WhatsApp del menú: texto dorado con ícono, sin caja */
 .nav .nav-wa{display:inline-flex;align-items:center;gap:7px;color:var(--oro);font-weight:600}
 .nav .nav-wa:hover{color:var(--marfil)}
