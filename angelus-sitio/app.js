@@ -110,7 +110,7 @@ armarConsulta();
     const color = el.dataset.color;
     el.style.setProperty('--c', color);
     panel.style.setProperty('--c', color);
-    const titulo = el.querySelector('h3').textContent + ' ' + el.querySelector('span').textContent;
+    const titulo = el.dataset.nombre;
     nombre.textContent = titulo;
     const id = el.dataset.video;
     marco.innerHTML = id

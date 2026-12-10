@@ -351,6 +351,8 @@ dialog p{padding:14px 18px;margin:0;color:var(--humo);font-size:15px}
 .grupo h3{font-size:clamp(44px,8vw,112px);font-weight:900;font-style:italic;text-transform:uppercase;line-height:.95;letter-spacing:-.01em;color:inherit}
 .grupo span{display:block;margin-top:6px;font:700 clamp(12px,1.1vw,15px)/1 var(--display);letter-spacing:.42em;text-transform:uppercase;color:inherit}
 .grupo.activo{color:var(--c)}
+.grupo img{display:block;width:clamp(210px,30vw,440px);max-width:100%;height:auto;max-height:clamp(110px,16vw,230px);object-fit:contain;object-position:left center;mix-blend-mode:lighten;filter:grayscale(1) brightness(.5);transition:filter .4s}
+.grupo.activo img{filter:none}
 .grupos-video{position:sticky;top:96px}
 .grupos-marco{aspect-ratio:16/9;background:#0c0a08;display:grid;place-items:center;color:var(--humo);overflow:hidden}
 .grupos-marco iframe{width:100%;height:100%;border:0}
