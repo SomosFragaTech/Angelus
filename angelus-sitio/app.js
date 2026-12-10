@@ -22,20 +22,21 @@ menu?.addEventListener('click', () => {
   nav.classList.toggle('abierto', abierto);
 });
 
-// Contacto en el menú: va a "Dónde estamos" de esta página (o de Inicio) y se marca al llegar a esa parte
-(() => {
-  const seccion = document.getElementById('contacto');
-  const link = nav && [...nav.querySelectorAll('a')].find(a => a.getAttribute('href') === 'index.html#contacto');
+// Grupos y Contacto en el menú: van a su sección (de esta página o de Inicio) y se marcan al llegar
+['grupos', 'contacto'].forEach(id => {
+  const seccion = document.getElementById(id);
+  const link = nav && [...nav.querySelectorAll('a')].find(a => a.getAttribute('href') === 'index.html#' + id);
   if (!link) return;
   link.addEventListener('click', () => { menu?.setAttribute('aria-expanded', 'false'); nav.classList.remove('abierto'); });
   if (!seccion || !('IntersectionObserver' in window)) return;
-  link.setAttribute('href', '#contacto');
+  link.setAttribute('href', '#' + id);
   const pagina = nav.querySelector('a[aria-current="page"]');
   new IntersectionObserver(([e]) => {
-    if (e.isIntersecting) { pagina?.removeAttribute('aria-current'); link.setAttribute('aria-current', 'location'); }
-    else { link.removeAttribute('aria-current'); pagina?.setAttribute('aria-current', 'page'); }
+    if (e.isIntersecting) link.setAttribute('aria-current', 'location'); else link.removeAttribute('aria-current');
+    const enSeccion = nav.querySelector('a[aria-current="location"]');
+    if (enSeccion) pagina?.removeAttribute('aria-current'); else pagina?.setAttribute('aria-current', 'page');
   }, { rootMargin: '-35% 0px -35% 0px' }).observe(seccion);
-})();
+});
 
 // Selector de clases
 const caminos = {

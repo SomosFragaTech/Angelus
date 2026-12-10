@@ -53,7 +53,7 @@ p{margin:0 0 1em}
 .inicio .cabecera:not(.solida) .nav a:not(.nav-wa){color:var(--marfil)}
 .marca{display:flex;align-items:center;gap:12px;text-decoration:none}
 .marca img{width:56px;height:30px}
-.marca span{font:900 22px/1 var(--display);letter-spacing:.08em;display:flex;flex-direction:column;gap:5px}
+.marca span{font:900 22px/1 var(--display);letter-spacing:.08em;display:flex;flex-direction:column;gap:1px}
 .marca small{font:600 9px/1 var(--display);letter-spacing:.32em;color:var(--oro)}
 .menu{display:none;width:44px;height:44px;padding:0;border:0;cursor:pointer;font-size:0;color:transparent;
   background:linear-gradient(#e6c978,#e6c978) right 0 top calc(50% - 4px)/30px 1.5px no-repeat,linear-gradient(#e6c978,#e6c978) right 0 top calc(50% + 3px)/30px 1.5px no-repeat}
@@ -61,7 +61,7 @@ p{margin:0 0 1em}
 .nav a{text-decoration:none;color:var(--humo);padding:6px 0 11px;transition:color .15s}
 .nav a:hover,.nav a[aria-current]{color:var(--marfil)}
 /* Página actual: doble franja dorada, como las mangas de las camisetas */
-.nav a[aria-current]{background:linear-gradient(var(--oro),var(--oro)) left bottom/100% 1px no-repeat,linear-gradient(var(--oro),var(--oro)) left calc(100% - 4px)/100% 1px no-repeat}
+.nav a[aria-current]{background:linear-gradient(var(--oro),var(--oro)) left bottom/100% 1px no-repeat,linear-gradient(var(--oro),var(--oro)) left calc(100% - 3px)/100% 1px no-repeat}
 /* WhatsApp del menú: texto dorado con ícono, sin caja */
 .nav .nav-wa{display:inline-flex;align-items:center;gap:7px;color:var(--oro);font-weight:600}
 .nav .nav-wa:hover{color:var(--marfil)}
