@@ -97,6 +97,7 @@ p{margin:0 0 1em}
 .boton-linea:hover{color:var(--marfil)}
 .enlace{color:var(--oro);text-decoration:none;font-weight:600;transition:color .15s}
 .enlace:hover{color:var(--marfil)}
+.hito .enlace + .enlace{margin-left:28px}
 
 /* ---------- Portada con video ---------- */
 .portada{position:relative}
@@ -331,6 +332,8 @@ dialog p{padding:14px 18px;margin:0;color:var(--humo);font-size:15px}
 @media (max-width:860px){
   /* Celular: enlaces y contacto hacia la derecha para equilibrar el texto alineado a la izquierda */
   .historia .enlace{display:block;text-align:right}
+  .hito .enlace{display:block;width:fit-content}
+  .hito .enlace + .enlace{margin-left:0;margin-top:14px}
   .contacto-wa .telefono{display:none}
   .contacto-wa{justify-items:end}
   .contacto-wa .alado{margin-left:0;margin-right:-6px}
