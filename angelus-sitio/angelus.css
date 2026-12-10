@@ -60,7 +60,7 @@ p{margin:0 0 1em}
 .nav{display:flex;align-items:center;gap:clamp(14px,2vw,36px);font-size:15px;white-space:nowrap}
 @media (min-width:861px) and (max-width:1180px){.nav{font-size:14px;gap:14px}.marca span{font-size:19px}.marca img{width:46px;height:25px}}
 @media (min-width:861px) and (max-width:1020px){.nav{font-size:13px;gap:11px}.marca{gap:8px}.marca span{font-size:16px}.marca small{font-size:7px}.marca img{width:38px;height:21px}}
-.nav a{text-decoration:none;color:var(--humo);padding:6px 0 11px;transition:color .15s}
+.nav a{text-decoration:none;color:var(--humo);padding:8px 0 3px;transition:color .15s}
 .nav a:hover,.nav a[aria-current]{color:var(--marfil)}
 /* Página actual: doble franja dorada, como las mangas de las camisetas */
 .nav a[aria-current]{background:linear-gradient(var(--oro),var(--oro)) left bottom/100% 1px no-repeat,linear-gradient(var(--oro),var(--oro)) left calc(100% - 2px)/100% 1px no-repeat}
