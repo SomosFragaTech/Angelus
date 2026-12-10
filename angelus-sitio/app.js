@@ -10,6 +10,8 @@ document.documentElement.classList.add('js');
 })();
 // Angelus · revisión 04
 const WA = 'https://wa.me/5493795076612?text=';
+// Indumentaria: pedidos al WhatsApp +54 9 3794 89-0703
+const WA_INDUMENTARIA = 'https://wa.me/5493794890703?text=';
 
 // Menú móvil
 const menu = document.querySelector('.menu');
@@ -79,7 +81,7 @@ function armarConsulta() {
   const extra = detalle.value.trim();
   const mensaje = 'Hola Angelus, quiero consultar por: ' + producto.value.toLowerCase() +
     (extra ? '. ' + extra : '') + '. ¿Qué talles, precios y disponibilidad tienen?';
-  document.getElementById('consulta-wa').href = WA + encodeURIComponent(mensaje);
+  document.getElementById('consulta-wa').href = WA_INDUMENTARIA + encodeURIComponent(mensaje);
 }
 producto?.addEventListener('change', armarConsulta);
 detalle?.addEventListener('input', armarConsulta);
