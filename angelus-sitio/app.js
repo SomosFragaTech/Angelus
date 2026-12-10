@@ -102,7 +102,8 @@ armarConsulta();
   if (!items.length || !panel) return;
   const marco = panel.querySelector('.grupos-marco');
   const nombre = panel.querySelector('.grupos-nombre');
-  let actual = null;
+  const CANAL = 'https://www.youtube.com/@EstudioArt%C3%ADsticoAngelus/playlists';
+  let actual = null, espera = 0;
   function activar(el) {
     if (el === actual) return;
     actual = el;
@@ -112,10 +113,15 @@ armarConsulta();
     panel.style.setProperty('--c', color);
     const titulo = el.dataset.nombre;
     nombre.textContent = titulo;
-    const id = el.dataset.video;
-    marco.innerHTML = id
-      ? '<iframe src="https://www.youtube-nocookie.com/embed/' + id + '?rel=0" title="Video de ' + titulo + '" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>'
-      : '<span>Video próximamente</span>';
+    const lista = el.dataset.lista;
+    const enlace = panel.querySelector('.grupos-enlace');
+    enlace.href = lista ? 'https://www.youtube.com/playlist?list=' + lista : CANAL;
+    // el video se cambia recién si el grupo queda encendido un instante (evita cargar uno por cada nombre que se cruza)
+    clearTimeout(espera);
+    marco.innerHTML = '<span>' + (lista ? '' : 'Video próximamente') + '</span>';
+    if (lista) espera = setTimeout(() => {
+      marco.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=' + lista + '&rel=0" title="Videos de ' + titulo + '" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+    }, 450);
   }
   if (!('IntersectionObserver' in window)) { activar(items[0]); return; }
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) activar(e.target); }), { rootMargin: '-45% 0px -45% 0px' });

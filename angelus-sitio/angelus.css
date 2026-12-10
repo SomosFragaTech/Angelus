@@ -361,3 +361,5 @@ dialog p{padding:14px 18px;margin:0;color:var(--humo);font-size:15px}
   .grupos-cuerpo{grid-template-columns:1fr}
   .grupos-video{position:sticky;top:72px;z-index:3;order:-1;background:var(--negro);padding-bottom:10px}
 }
+
+.grupos-enlace{display:inline-block;margin-top:14px}
