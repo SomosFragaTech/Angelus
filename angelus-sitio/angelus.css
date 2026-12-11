@@ -365,3 +365,16 @@ dialog p{padding:14px 18px;margin:0;color:var(--humo);font-size:15px}
 }
 
 .grupos-enlace{display:inline-block;margin-top:14px}
+
+/* Página de enlaces para Instagram */
+.enlaces-cuerpo{min-height:100vh;display:flex;flex-direction:column;justify-content:center;gap:28px;max-width:640px;margin:0 auto;padding:56px var(--gutter) 72px}
+.enlaces-cuerpo .marca{align-self:flex-start}
+.enlaces-frase{margin:0;color:var(--humo);font-size:18px;max-width:30ch}
+.enlaces-lista{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:6px}
+.enlaces-lista a{display:flex;align-items:center;gap:14px;padding:9px 0;text-decoration:none;color:var(--marfil);font:800 clamp(22px,6.4vw,30px)/1.15 var(--display);letter-spacing:-.005em;transition:color .2s}
+.enlaces-lista li:first-child a{color:var(--oro)}
+.enlaces-lista a{position:relative}
+.enlaces-lista .alas{position:absolute;left:-44px;top:50%;margin:-8px 0 0;opacity:0;transform:translateX(-8px);transition:opacity .2s,transform .3s}
+.enlaces-lista a:hover .alas,.enlaces-lista a:focus-visible .alas{opacity:1;transform:none}
+.enlaces-lista a:hover,.enlaces-lista a:focus-visible{color:var(--oro)}
+@media (max-width:760px){.enlaces-lista .alas{display:none}}
