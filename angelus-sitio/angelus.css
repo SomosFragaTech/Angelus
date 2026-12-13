@@ -237,8 +237,9 @@ dialog p{padding:14px 18px;margin:0;color:var(--humo);font-size:15px}
 .pie-enlaces a{text-decoration:none;color:var(--humo)}
 .pie-enlaces a:hover{color:var(--marfil)}
 .pie-abajo{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:48px;padding-top:20px;font-size:14px;color:var(--humo)}
-.credito a{color:var(--marfil);text-decoration:none;font-weight:600}
-.credito a:hover{color:var(--oro)}
+.credito a{color:#fff;text-decoration:none;font-weight:600;transition:opacity .15s}
+.credito .ft-tech{color:#02B246}
+.credito a:hover{opacity:.8}
 
 /* ---------- Móvil ---------- */
 @media (max-width:860px){
