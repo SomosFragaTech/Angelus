@@ -372,10 +372,16 @@ dialog p{padding:14px 18px;margin:0;color:var(--humo);font-size:15px}
 .enlaces-cuerpo .marca{align-self:flex-start}
 .enlaces-frase{margin:0;color:var(--humo);font-size:18px;max-width:30ch}
 .enlaces-lista{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:6px}
-.enlaces-lista a{display:flex;align-items:center;gap:14px;padding:9px 0;text-decoration:none;color:var(--marfil);font:800 clamp(22px,6.4vw,30px)/1.15 var(--display);letter-spacing:-.005em;transition:color .2s}
+.enlaces-lista a{display:flex;align-items:center;gap:16px;padding:7px 0;text-decoration:none;color:var(--marfil);font:800 clamp(20px,5.6vw,28px)/1.15 var(--display);letter-spacing:-.005em;transition:color .2s}
 .enlaces-lista li:first-child a{color:var(--oro)}
 .enlaces-lista a{position:relative}
 .enlaces-lista .alas{position:absolute;left:-44px;top:50%;margin:-8px 0 0;opacity:0;transform:translateX(-8px);transition:opacity .2s,transform .3s}
 .enlaces-lista a:hover .alas,.enlaces-lista a:focus-visible .alas{opacity:1;transform:none}
 .enlaces-lista a:hover,.enlaces-lista a:focus-visible{color:var(--oro)}
 @media (max-width:760px){.enlaces-lista .alas{display:none}}
+/* Foto o ícono al lado de cada enlace: la foto sale de la columna Imagen de la planilla, el ícono es el oficial de cada red */
+.enlace-foto,.enlace-icono{flex:none;width:56px;height:56px}
+.enlace-foto{object-fit:cover;border-radius:3px;filter:saturate(.92)}
+.enlace-icono{background:currentColor;-webkit-mask:var(--icono) center/30px 30px no-repeat;mask:var(--icono) center/30px 30px no-repeat}
+.enlaces-lista a:hover .enlace-foto,.enlaces-lista a:focus-visible .enlace-foto{filter:none}
+@media (min-width:761px){.enlace-foto,.enlace-icono{width:64px;height:64px}}
