@@ -3,10 +3,24 @@
 // Columna E "Imagen" (opcional): el nombre de una foto del sitio (ej. crew.jpg) o el link de una imagen.
 // Si está vacía, la página pone sola el ícono oficial (WhatsApp, YouTube, Instagram, mapa)
 // o la miniatura del video si el enlace es un video de YouTube.
+// A quien llega desde Instagram (link de la bio con ?utm_source=instagram, o el navegador de la app)
+// no se le muestra el enlace a Instagram, porque ya está ahí.
 (() => {
   const CSV = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRpyRK1hbkyOLAlHgV5JvNrwv-ZxKe8ad75upeKA-esIcKcVdj-G9YUC3KUhXsysma9Vs3XuXnHsHp9/pub?gid=0&single=true&output=csv';
   const lista = document.getElementById('enlaces-lista');
-  if (!lista || !window.fetch) return;
+  if (!lista) return;
+
+  const desdeInstagram = (() => {
+    try {
+      const q = new URLSearchParams(location.search);
+      if (/^(instagram|ig)$/i.test(q.get('utm_source') || q.get('src') || '')) return true;
+    } catch (e) {}
+    return /Instagram/i.test(navigator.userAgent || '');
+  })();
+  const esInstagram = url => /(^|\.)instagram\.com$/i.test((() => { try { return new URL(url, location.href).hostname; } catch (e) { return ''; } })());
+
+  if (desdeInstagram) lista.querySelectorAll('a[href]').forEach(a => { if (esInstagram(a.href)) a.closest('li').remove(); });
+  if (!window.fetch) return;
 
   function filas(texto) {
     const out = []; let fila = [], celda = '', comillas = false;
@@ -104,6 +118,7 @@
       const items = filas(texto).slice(1)
         .map(f => ({ orden: parseFloat(f[0]) || 9999, texto: (f[1] || '').trim(), url: (f[2] || '').trim(), visible: (f[3] || '').trim().toLowerCase(), imagen: f[4] || '' }))
         .filter(i => i.texto && /^https?:\/\//i.test(i.url) && ['si', 'sí', 'yes', 'x', '1', 'true'].includes(i.visible))
+        .filter(i => !(desdeInstagram && esInstagram(i.url)))
         .sort((a, b) => a.orden - b.orden);
       if (!items.length) return;
       lista.textContent = '';
